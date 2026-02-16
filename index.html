@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Arif | Author</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">Arif</div>
+        <ul>
+            <li><a href="#queen">The Dead of The Queen</a></li>
+            <li><a href="#andy">Andy's Life</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero fade-in">
+        <h1 class="glow">Welcome To Arif's World</h1>
+        <p>Writer • Creator • Storyteller</p>
+        <div class="social-buttons">
+            <a href="https://www.tiktok.com/@arifdinie?_r=1&_t=ZS-93vqqqmTsZU" target="_blank" class="btn">TikTok</a>
+            <a href="https://youtube.com/@aririfff?si=v_fgRtICUDz7TF-b" target="_blank" class="btn">YouTube</a>
+            <a href="https://x.com/Arifdinie0" target="_blank" class="btn">X</a>
+        </div>
+    </section>
+
+    <!-- THE DEAD OF THE QUEEN -->
+    <section id="queen" class="story-section fade-in">
+        <div class="story-container">
+            <img src="dead-queen.jpg" alt="The Dead of The Queen Cover" class="story-cover">
+            <div class="story-text">
+                <h2 class="glow">The Dead of The Queen</h2>
+                <p>
+                    A tale of betrayal and ambition: Sultanah Nor Malisa, Empress of Sri Tenggara, is poisoned by a palace servant plotting for love. Her fate sealed, she passes away, leaving a kingdom shaken and hearts broken.
+                </p>
+                <a href="https://www.wattpad.com/story/353701969-the-dead-of-the-queen-complete" target="_blank" class="btn">Explore The Story</a>
+                <audio id="deadQueenMusic" loop>
+                    <source src="dark-city.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANDY'S LIFE -->
+    <section id="andy" class="story-section fade-in">
+        <div class="story-container">
+            <img src="andys-life.jpg" alt="Andy's Life Cover" class="story-cover">
+            <div class="story-text">
+                <h2 class="glow">Andy's Life</h2>
+                <p>
+                    A story about a young man gifted with extraordinary powers, subjected to ruthless experiments by merciless humans.
+                </p>
+                <a href="https://www.wattpad.com/story/375748718-andy%27s-life" target="_blank" class="btn">Explore The Story</a>
+                <audio id="andyMusic" loop>
+                    <source src="surface-of-the-moon.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT CINEMATIC EXTREME -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function(){
+
+       const sections = [
+            { id: "queen", audio: document.getElementById("deadQueenMusic") },
+            { id: "andy", audio: document.getElementById("andyMusic") }
+        ];
+
+        // Fade functions simple
+        function fadeIn(audio){
+            audio.volume = 0;
+            audio.play();
+            let vol = 0;
+            function step(){
+                vol += 0.02;
+                if(vol <= 1){
+                    audio.volume = vol;
+                    requestAnimationFrame(step);
+                } else {
+                    audio.volume = 1;
+                }
+            }
+            requestAnimationFrame(step);
+        }
+        
+        function fadeOut(audio){
+            let vol = audio.volume;
+            function step(){
+                vol -= 0.02;
+                if(vol > 0){
+                    audio.volume = Math.max(vol,0);
+                    requestAnimationFrame(step);
+                } else {
+                    audio.volume = 0;
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // Intersection Observer untuk scroll cinematic music
+        const options = { root: null, threshold: 0.6 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry=>{
+                if(entry.isIntersecting){
+                    const audio = entry.target.querySelector("audio");
+                    fadeIn(audio);
+                     // fade out other audios
+                    sections.forEach(s=>{
+                        if(s.id !== entry.target.id) fadeOut(s.audio);
+                    });
+                    // Glow aura for story container
+                    entry.target.querySelector(".story-container").classList.add("pop-up");
+                } else {
+                    entry.target.querySelector(".story-container").classList.remove("pop-up");
+                }
+            });
+        }, options);
+
+        sections.forEach(s=>{
+            observer.observe(document.getElementById(s.id));
+        });
+
+        const heroSection = document.querySelector(".hero"); // ambil hero section
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    // Hero visible → fade out semua music
+                    sections.forEach(s => fadeOut(s.audio));
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        heroObserver.observe(heroSection);
+
+    });
+    </script>
+
+    <script>
+    window.addEventListener("scroll", function(){
+        const scrollY = window.scrollY;
+        document.body.style.backgroundPosition = `center ${scrollY * 0.15}px`;
+    });
+    </script>
+
+    <script>
+    const queenSection = document.getElementById("queen");
+    const andySection = document.getElementById("andy");
+
+    window.addEventListener("scroll", () => {
+
+        function getProgress(section){
+        const rect = section.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        if(rect.top >= windowHeight || rect.bottom <= 0){
+            return 0;
+        }
+
+        const visible = Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0);
+        return visible / windowHeight;
+    }
+
+    const queenProgress = getProgress(queenSection);
+    const andyProgress = getProgress(andySection);
+
+    document.body.style.setProperty('--queenOpacity', queenProgress * 0.25);
+    document.body.style.setProperty('--andyOpacity', andyProgress * 0.25);
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(270deg, #1a2a6c, #10234d, #00102e);
+    background-size: 600% 600%;
+    animation: gradientShift 60s ease infinite;
+    background-attachment: fixed;
+    color: white;
+    scroll-behavior: smooth;
+    position: relative;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav .logo {
+    font-weight: bold;
+    font-size: 24px;
+    text-shadow: 0 0 10px #00bfff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffd700;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    margin-top: 100px;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 50px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #00bfff;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.hero p {
+    font-size: 22px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #fff;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #00bfff; }
+    to { text-shadow: 0 0 30px #00bfff; }
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    margin: 5px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    background-color: #ffd700;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: white;
+}
+
+/* Story Sections */
+.story-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.story-section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1;
+}
+
+.story-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1000px;
+    align-items: center;
+    transform: translateY(50px);
+    opacity: 1;
+    transition: all 1s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.story-container.pop-up {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Gold aura untuk Queen */
+#queen .story-container.pop-up::after {
+    content: "";
+    position: absolute;
+    top: -50px; /* dari atas */
+    left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at top center,
+        rgba(255, 215, 0, 0.15),
+        rgba(255, 215, 0, 0) 80%);
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 15px;
+}
+
+/* Vignette gelap untuk Andy */
+#andy .story-container.pop-up::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at center,
+        rgba(0,0,0,0) 60%,
+        rgba(0,0,0,0.4) 100%);
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 15px;
+}
+
+.story-cover {
+    width: 300px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    transition: transform 0.8s ease, box-shadow 0.8s ease;
+}
+
+.story-cover:hover {
+    transform: scale(1.03);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+}
+
+.story-text h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #00bfff;
+}
+
+.story-text p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Fade-in effect */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1.2s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Queen = royal gold glow */
+#queen .story-text h2 {
+    color: #fff8dc;
+    text-shadow:
+        0 0 15px #ffd700,
+        0 0 30px #ffcc00,
+        0 0 60px rgba(255, 215, 0, 0.8);
+}
+
+/* Andy = sci-fi blue glow */
+#andy .story-text h2 {
+    text-shadow: 0 0 20px #00f5ff,
+                 0 0 40px #00f5ff;
+}
+
+@keyframes royalBreath {
+    0% {
+        text-shadow:
+            0 0 10px #ffd700,
+            0 0 20px #ffcc00,
+            0 0 40px rgba(255, 215, 0, 0.6);
+    }
+    50% {
+        text-shadow:
+            0 0 20px #ffd700,
+            0 0 40px #ffcc00,
+            0 0 70px rgba(255, 215, 0, 1);
+    }
+    100% {
+        text-shadow:
+            0 0 10px #ffd700,
+            0 0 20px #ffcc00,
+            0 0 40px rgba(255, 215, 0, 0.6);
+    }
+}
+
+#queen .story-text h2 {
+    color: #fff8dc;
+    animation: royalBreath 3s ease-in-out infinite;
+}
+
+@keyframes sciFiPulse {
+    0% {
+        text-shadow:
+            0 0 15px #00f5ff,
+            0 0 30px #00c3ff;
+    }
+    50% {
+        text-shadow:
+            0 0 25px #00f5ff,
+            0 0 50px #009dff;
+    }
+    100% {
+        text-shadow:
+            0 0 15px #00f5ff,
+            0 0 30px #00c3ff;
+    }
+}
+
+#andy .story-text h2 {
+    animation: sciFiPulse 3s ease-in-out infinite;
+}
+
+/* Queen overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at top center,
+        rgba(255, 215, 0, 0.6),
+        rgba(0, 0, 0, 0.8));
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+/* Andy overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center,
+        rgba(0, 200, 255, 0.5),
+        rgba(0, 0, 0, 0.85));
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+/* Activate with opacity only */
+body.queen-active::after {
+    opacity: 1;
+}
+
+body.andy-active::before {
+    opacity: 1;
+}
+
+body::before,
+body::after {
+    will-change: opacity;
+}
